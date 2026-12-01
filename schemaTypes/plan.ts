@@ -27,31 +27,43 @@ export const plan = defineType({
     defineField({
       name: "price",
       title: "Price",
-      type: "number",
-      validation: (R) => R.required().positive(),
-    }),
-    defineField({
-      name: "currency",
-      title: "Currency",
-      type: "string",
-      options: {
-        list: [
-          { title: "Canadian dollar (CA$)", value: "CAD" },
-          { title: "Euro (€)", value: "EUR" },
-          { title: "US dollar ($)", value: "USD" },
-          { title: "British pound (£)", value: "GBP" },
-        ],
-        layout: "radio",
-        direction: "horizontal",
-      },
-      initialValue: "CAD",
+      type: "object",
+      options: { columns: 2 },
+      fields: [
+        defineField({
+          name: "cad",
+          title: "CAD (CA$)",
+          type: "number",
+          validation: (R) => R.required().positive(),
+        }),
+        defineField({
+          name: "usd",
+          title: "USD ($)",
+          type: "number",
+          validation: (R) => R.required().positive(),
+        }),
+      ],
       validation: (R) => R.required(),
     }),
     defineField({
       name: "oldPrice",
       title: "Old Price",
-      type: "number",
-      validation: (R) => R.positive(),
+      type: "object",
+      options: { columns: 2 },
+      fields: [
+        defineField({
+          name: "cad",
+          title: "CAD (CA$)",
+          type: "number",
+          validation: (R) => R.positive(),
+        }),
+        defineField({
+          name: "usd",
+          title: "USD ($)",
+          type: "number",
+          validation: (R) => R.positive(),
+        }),
+      ],
     }),
     defineField({
       name: "image",
@@ -83,13 +95,12 @@ export const plan = defineType({
   preview: {
     select: {
       title: "title.en",
-      price: "price",
-      currency: "currency",
+      cad: "price.cad",
+      usd: "price.usd",
       media: "image",
     },
-    prepare({ title, price, currency, media }) {
-      const symbols: Record<string, string> = { CAD: "CA$", EUR: "€", USD: "$", GBP: "£" };
-      return { title, subtitle: `${price ?? "—"} ${symbols[currency ?? "CAD"] ?? currency}`, media };
+    prepare({ title, cad, usd, media }) {
+      return { title, subtitle: `CA$${cad ?? "—"} · $${usd ?? "—"}`, media };
     },
   },
 });
