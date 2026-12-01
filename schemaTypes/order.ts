@@ -26,6 +26,22 @@ export const order = defineType({
       validation: (Rule) => Rule.required(),
     }),
 
+    defineField({
+      name: "currency",
+      title: "Currency",
+      description: "Currency the customer was viewing prices in when ordering.",
+      type: "string",
+      options: {
+        list: [
+          { title: "Canadian dollar (CA$)", value: "CAD" },
+          { title: "US dollar ($)", value: "USD" },
+        ],
+        layout: "radio",
+        direction: "horizontal",
+      },
+      readOnly: true,
+    }),
+
     {
       name: "plan",
       title: "Selected Plan",
