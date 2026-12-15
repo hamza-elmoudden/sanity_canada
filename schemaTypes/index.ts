@@ -29,6 +29,7 @@ import { plansection } from "./plansection";
 
 import { submit } from "./submit";
 import { order } from "./order";
+import { review } from "./review";
 
 // ── Schema types ──────────────────────────────────────
 export const schemaTypes = [
@@ -60,4 +61,6 @@ export const schemaTypes = [
   submit,
   // order
   order,
+  // review
+  review,
 ];
