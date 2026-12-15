@@ -80,6 +80,13 @@ export const plan = defineType({
       validation: (R) => R.min(0).integer(),
     }),
     defineField({
+      name: "isRecommended",
+      title: "Highly Recommended",
+      type: "boolean",
+      description: "Mark this plan as highly recommended",
+      initialValue: false,
+    }),
+    defineField({
       name: "slug",
       title: "Slug",
       type: "slug",
